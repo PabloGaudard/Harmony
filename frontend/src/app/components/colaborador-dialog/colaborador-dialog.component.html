@@ -1,0 +1,110 @@
+<h1 matDialogTitle>
+    @if(data){
+    Editar Usuário
+    }
+    @else {
+    Novo Usuário
+    }
+</h1>
+
+<mat-dialog-content>
+
+    <form [formGroup]="colaboradorForm" class="flex flex-col pt-1">
+
+        <mat-form-field>
+            <mat-label>ID Único</mat-label>
+            <input matInput formControlName="external_id">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Nome</mat-label>
+            <input matInput formControlName="name">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>CPF</mat-label>
+            <input matInput formControlName="cpf" mask="000.000.000-00">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Cargo</mat-label>
+            <input matInput [matAutocomplete]="auto" formControlName="company_role">
+            <mat-autocomplete #auto="matAutocomplete">
+                @for (cargo of cargos; track $index) {
+                <mat-option [value]="cargo">
+                    {{ cargo }}
+                </mat-option>
+                }
+            </mat-autocomplete>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Departamento</mat-label>
+            <input matInput [matAutocomplete]="auto" formControlName="department">
+            <mat-autocomplete #auto="matAutocomplete">
+                @for (departamento of departamentos; track $index) {
+                <mat-option [value]="departamento">
+                    {{ departamento }}
+                </mat-option>
+                }
+            </mat-autocomplete>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Vínculo</mat-label>
+            <input matInput formControlName="vinculo">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Tempo na Empresa</mat-label>
+            <input matInput formControlName="tempo_empresa">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Tempo na Função</mat-label>
+            <input matInput formControlName="tempo_funcao">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Local de Trabalho</mat-label>
+            <input matInput formControlName="local_trabalho">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Jornada de Trabalho</mat-label>
+            <input matInput formControlName="jornada_trabalho">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Faixa Etária</mat-label>
+            <input matInput formControlName="faixa_etaria">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Gênero</mat-label>
+            <input matInput formControlName="genero">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Código do Setor</mat-label>
+            <input matInput formControlName="codigo_setor">
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Status</mat-label>
+            <input matInput formControlName="status">
+        </mat-form-field>
+
+    </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <button mat-button matDialogClose>Cancelar</button>
+    <button mat-flat-button (click)="upsertColaborador()">Salvar</button>
+</mat-dialog-actions>

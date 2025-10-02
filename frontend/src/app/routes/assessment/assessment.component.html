@@ -1,0 +1,110 @@
+<div class="bg-slate-100 h-full">
+    <div class="!max-w-[1000px] h-full flex flex-col gap-10 py-10 px-5 mx-auto">
+
+        <div class="flex flex-col gap-3 md:text-center">
+            <h1 class="font-semibold text-3xl">Diagnóstico Harmony</h1>
+            <p class="text-light">Complete o questionário abaixo para receber sua análise personalizada</p>
+        </div>
+
+        @if (questionnaire.length === 0) {
+        <div class="flex flex-col items-center justify-center text-center basis-full">
+            <mat-spinner [diameter]="50"></mat-spinner>
+        </div>
+        }
+        @else{
+
+        <div class="flex flex-col gap-2">
+
+            <mat-progress-bar mode="determinate" [value]="progress"></mat-progress-bar>
+            <p class="text-light text-sm">Passo {{currentStep + 1}} de {{questionnaire.length}}</p>
+
+        </div>
+
+
+        @for (category of questionnaire; track category; let i = $index) {
+        <section class="flex-col gap-10" [ngClass]="currentStep === i ? 'flex' : 'hidden'">
+
+            @if (category.id == 6) {
+            <!-- Informações Demográficas -->
+            <section class="flex flex-col gap-10">
+
+                <div class="flex flex-col gap-2">
+                    <div>
+                        <mat-chip class="mb-2">
+                            <mat-icon class="align-middle mr-1" inline="true">person</mat-icon>
+                            Informações Demográficas
+                        </mat-chip>
+                    </div>
+                    <h1 class="font-medium text-2xl">Conte-nos mais sobre você</h1>
+                    <p class="text-light">Estas informações nos ajudarão a contextualizar seu diagnóstico</p>
+                </div>
+
+                @for(question of demographicQuestions; track question){
+                <div class="flex flex-col gap-3">
+
+                    <p class="font-medium">
+                        {{question.text}}
+                    </p>
+
+                    <mat-radio-group aria-label="Select an option">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-x-4">
+                            @for(option of question.options; track option){
+                            <mat-radio-button value="1">{{option}}</mat-radio-button>
+                            }
+                        </div>
+                    </mat-radio-group>
+                </div>
+
+                }
+
+                <p class="font-medium">
+                    Em uma escala de 0 a 10, o quão satisfeito(a) está trabalhando nesta empresa?
+                </p>
+
+                <div class="flex flex-row justify-between text-light">
+                    <p>Insatisfeito</p>
+                    <p>Satisfeito</p>
+                </div>
+
+                <mat-slider min="0" max="10" step="1" discrete="true" aria-label="Satisfaction">
+                    <input matSliderThumb value="5">
+                </mat-slider>
+
+            </section>
+
+            }
+            @else {
+
+            <div class="flex flex-col gap-2">
+                <h1 class="font-semibold text-2xl">{{category.name}}</h1>
+                <p class="text-light">{{category.description}}</p>
+            </div>
+
+            @for (question of category.questions; track question; let j = $index) {
+            <div class="flex flex-col gap-5">
+                <p class="font-medium">{{j+1}}) {{question.text}}</p>
+                <app-likert-scale [(value)]="question.answer"
+                    (valueChange)="submitAnswer(testId, question.id, question.answer)"></app-likert-scale>
+            </div>
+            }
+            }
+
+        </section>
+        }
+
+        <div class="flex flex-row justify-between">
+
+            <button mat-raised-button (click)="previousStep()" [disabled]="currentStep === 0">
+                <mat-icon class="mr-2">chevron_left</mat-icon>
+                Voltar
+            </button>
+
+            <button mat-flat-button (click)="nextStep()" [disabled]="!currentStepCompleted()">
+                <mat-icon class="mr-2">chevron_right</mat-icon>
+                Próximo
+            </button>
+
+        </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,61 @@
+@use "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Bonheur+Royale&display=swap');
+
+/* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.mdc-notched-outline__notch {
+  border-right: none;
+}
+
+:root {
+  --primary-color: #683eea;
+}
+
+.bg-primary {
+  background-color: var(--primary-color);
+}
+
+.frame {
+  @apply p-5 print:p-0;
+  max-width: 1400px;
+  margin: 0 auto;
+
+}
+
+.text-light {
+  color: #888;
+}
+
+mat-form-field.no-padding .mat-mdc-form-field-subscript-wrapper {
+  display: none!important;
+}
+
+.mat-mdc-header-cell, .mat-mdc-cell{
+  white-space: nowrap;
+}
+
+.mat-mdc-row{
+  @apply hover:!bg-gray-100 !bg-white
+}
+
+.card{
+  @apply bg-white p-5 rounded-lg border-2 border-gray-200;
+
+    page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.font-cursive {
+  font-family: "Bonheur Royale", cursive;
+  font-weight: 400;
+  font-style: normal;
+}

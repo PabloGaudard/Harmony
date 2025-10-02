@@ -1,0 +1,61 @@
+@if(data.upsert_users) {
+<h1 matDialogTitle>Cadastrar Colaboradores</h1>
+}
+@else {
+<h1 matDialogTitle>Anexar Arquivo</h1>
+}
+
+<mat-dialog-content>
+
+    <div class="py-2">
+
+        <input type="file" (change)="onFileSelected($event)" [accept]="acceptedExtensions" class="hidden" required
+            #fileInput />
+
+        @if(loading) {
+        <div class="flex flex-col items-center justify-center h-full p-5">
+            <div class="flex flex-col gap-5 items-center">
+                <mat-spinner [diameter]="50"></mat-spinner>
+                <p class="text-light">Isso pode levar um tempo, por favor, aguarde...</p>
+            </div>
+        </div>
+        }
+        @else if (file) {
+        <div class="flex items-center">
+            <mat-icon class="mat-18">attach_file</mat-icon>
+            <span class="ml-2">{{ file.name }}</span>
+            <button mat-icon-button (click)="file = undefined" class="ml-auto">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+        }
+        @else {
+
+        @if(data.upsert_users) {
+        <p>
+            Para realizar o upload massivo de colaboradores,
+            <a class="text-blue-600 font-bold" href="colaboradores.xlsx" download>clique aqui para baixar</a>
+            o modelo da planilha excel e preencha com os dados dos colaboradores.
+        </p>
+
+
+        <p class="my-4">
+            Após preencher o arquivo, faça o upload do mesmo para cadastrar os
+            colaboradores.
+        </p>
+        }
+
+        <button mat-flat-button (click)="fileInput.click()">
+            <mat-icon class="mat-18">attach_file</mat-icon>
+            <span>Selecionar arquivo .xlsx</span>
+        </button>
+        }
+
+    </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <button mat-button matDialogClose [disabled]="loading">Cancelar</button>
+    <button mat-flat-button (click)="onSubmit()" [disabled]="!file || loading">Enviar</button>
+</mat-dialog-actions>

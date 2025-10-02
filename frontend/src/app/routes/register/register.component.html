@@ -1,0 +1,112 @@
+<div class="h-full w-full  md:bg-slate-100 md:p-5">
+
+    <div class="frame flex flex-row gap-10 justify-center items-center h-full">
+
+        <div class="flex flex-col gap-5 md:p-8 md:shadow-lg rounded-lg w-full md:w-[760px]  bg-white">
+
+            <h1 class="text-3xl mb-3">Criar conta</h1>
+
+            <div class="grid gap-y-5 md:grid-flow-col ">
+
+                <form [formGroup]="companyForm" class="flex flex-col">
+
+                    <p class="text-sm font-medium mb-4">Dados da Empresa</p>
+
+                    <mat-form-field>
+                        <mat-label>CNPJ</mat-label>
+                        <input matInput type="text" mask="00.000.000/0000-00" formControlName="cnpj">
+                        <mat-icon matPrefix>business</mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Nome Fantasia</mat-label>
+                        <input matInput type="text" formControlName="name">
+                        <mat-icon matPrefix>business_center</mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Telefone</mat-label>
+                        <input matInput type="text" mask="(00) 00000-0000" formControlName="phone">
+                        <mat-icon matPrefix>phone</mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Endereço</mat-label>
+                        <input matInput type="text" formControlName="address">
+                        <mat-icon matPrefix>home</mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Número colaboradores</mat-label>
+                        <input matInput type="text" formControlName="employeesCount">
+                        <mat-icon matPrefix>people</mat-icon>
+                    </mat-form-field>
+
+                </form>
+
+                <!-- Vertical divider -->
+                <div>
+                    <div class="h-full w-[1px] bg-gray-500 mx-auto"></div>
+                </div>
+
+                <form [formGroup]="signUpForm" class="flex flex-col">
+
+                    <p class="text-sm font-medium mb-4">Informações Pessoais</p>
+
+                    <mat-form-field>
+                        <mat-label>Nome</mat-label>
+                        <input matInput type="text" formControlName="name">
+                        <mat-icon matPrefix>person</mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Sobrenome</mat-label>
+                        <input matInput type="text" formControlName="lastName">
+                        <mat-icon matPrefix>person</mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Email</mat-label>
+                        <input matInput type="email" formControlName="email">
+                        <mat-icon matPrefix>person</mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field>
+                        <mat-label>Senha</mat-label>
+                        <input matInput type="password" formControlName="password">
+                        <mat-icon matPrefix>lock</mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field class="no-padding">
+                        <mat-label>Confirmação de Senha</mat-label>
+                        <input matInput type="password" formControlName="confirmPassword">
+                        <mat-icon matPrefix>lock</mat-icon>
+                    </mat-form-field>
+
+                    @let signUpData = this.signUpForm.value;
+                    @let passwordMismatch = signUpData.password !== signUpData.confirmPassword;
+
+                    @if (signUpData.confirmPassword && passwordMismatch) {
+                    <mat-error class="text-sm mt-1">
+                        As senhas não coincidem
+                    </mat-error>
+                    }
+                    @else if (signUpData.password && signUpData.password.length < 6) {
+                    <mat-error class="text-sm mt-1">
+                        A senha deve ter pelo menos 6 caracteres
+                    </mat-error>
+                    }
+
+                </form>
+
+            </div>
+
+            <div class="flex justify-end">
+                <button mat-flat-button [disabled]="!validateForms()" (click)="signUp()">
+                    Cadastrar
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>

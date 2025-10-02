@@ -1,0 +1,33 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Web API",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/run.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/backend",
+            "env": {},
+            "envFile": "${workspaceFolder}/.env",
+            "args": [],
+            "justMyCode": true
+        },
+        // run command "ng serve" at folder frontend
+        {
+            "name": "Angular",
+            "type": "node",
+            "request": "launch",
+            "protocol": "inspector",
+            "skipFiles": [
+                "<node_internals>/**"
+            ],
+            "runtimeExecutable": "${workspaceFolder}/frontend/node_modules/.bin/ng",
+            "args": [
+                "serve"
+            ],
+            "cwd": "${workspaceFolder}/frontend",
+            "console": "integratedTerminal"
+        }
+    ]
+}

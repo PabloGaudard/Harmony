@@ -1,0 +1,18 @@
+<div class="flex flex-row gap-3 justify-between">
+
+    @for(option of options; track option){
+
+    <div class="flex flex-col items-center text-center gap-2">
+
+        <button class="cursor-pointer border border-gray-300 aspect-square rounded-full p-2"
+            (click)="value.set(option.value)" [ngClass]="{
+                'bg-primary text-white': value() === option.value
+            }">
+            {{option.value}}
+        </button>
+
+        <p class=" text-sm text-light">{{option.label}}</p>
+    </div>
+
+    }
+</div>

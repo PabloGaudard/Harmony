@@ -1,0 +1,9 @@
+mysql-connector-python==8.0.28 # Very important
+Flask
+flask_sqlalchemy
+Flask-Migrate
+Flask-JWT-Extended
+Flask-Cors
+pandas
+openpyxl
+xlrd

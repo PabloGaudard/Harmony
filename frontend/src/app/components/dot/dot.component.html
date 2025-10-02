@@ -1,0 +1,13 @@
+<div class="flex flex-row gap-2 items-center">
+
+    <div class="w-4 h-4 rounded-full inline-block mx-1 shadow-md print:border" [class]="bgClass">
+    </div>
+
+    @if(showLabel()){
+    <span [class]="textClass" class="font-medium">
+        {{ risk() }}
+        <ng-content></ng-content>
+    </span>
+    }
+
+</div>

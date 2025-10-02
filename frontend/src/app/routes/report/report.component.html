@@ -1,0 +1,596 @@
+<div class="h-full bg-slate-100 print:bg-white">
+
+    <div class="fixed flex flex-row gap-5 bottom-5 right-5 print:hidden">
+
+        <button mat-fab (click)="printPage()" matTooltip="Imprimir" [disabled]="!dataSource">
+            <mat-icon class="mat-18">print</mat-icon>
+        </button>
+
+        @if(authService.currentUser?.role_id){
+        <button mat-fab [matMenuTriggerFor]="menu" matTooltip="Filtrar" [disabled]="!dataSource">
+            <mat-icon>filter_list</mat-icon>
+        </button>
+        }
+
+        <mat-menu #menu="matMenu">
+            @if(dataSource){
+            <mat-form-field class="no-padding">
+                <mat-label>Departamento</mat-label>
+                <mat-select [(ngModel)]="departmentFilterControl">
+                    <mat-option [value]="null">Todos</mat-option>
+                    @for (option of dataSource.riskByDepartment; track option) {
+                    <mat-option [value]="option.department">{{option.department}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+            }
+        </mat-menu>
+
+    </div>
+
+    @if (dataSource) {
+
+    <div class="frame flex flex-col gap-5 !max-w-[1050px]">
+
+        <h1 class="font-medium text-xl">
+            DRPS - DIAGNÓSTICO DE RISCOS PSICOSSOCIAL
+        </h1>
+
+        <p class="text-light">
+            O Inventário Harmony é uma ferramenta de análise psicossocial desenvolvida para mapear riscos psicossociais,
+            níveis de engajamento e a qualidade das relações no ambiente de trabalho. Ele oferece um diagnóstico claro
+            das
+            prioridades a serem trabalhadas em cada equipe, permitindo intervenções estratégicas que promovam a alta
+            performance sem comprometer o bem-estar dos colaboradores.
+        </p>
+
+        <ul class="text-light flex flex-col gap-2 list-disc list-inside">
+            <li>
+                Os 12 pilares de Fatores do DRPS são compostos por um conjunto de perguntas específicas que analisam
+                fatores críticos relacionados à saúde mental e emocional e respeitam as exigências da Matriz de riscos
+                do ministério do trabalho.
+            </li>
+            <li>
+                A análise detalhada permite compreender como esses aspectos impactam a motivação, o desempenho e a
+                retenção dos talentos dentro da organização.
+            </li>
+            <li>
+                Cada pilar é essencial para manter times saudáveis e resilientes, promovendo a confiança, a comunicação,
+                o equilíbrio emocional e a performance coletiva.
+            </li>
+        </ul>
+
+        <ng-template #psychosocialRiskTemplate let-showRisk="showRisk">
+            <div class="card">
+                <div class="flex flex-col gap-5">
+
+                    <div class="flex flex-row items-center gap-5">
+
+                        <h1 class="text-xl">
+                            <mat-icon class="text-4xl text-gray-500 align-text-bottom">
+                                psychology
+                            </mat-icon>
+                            Risco Psicossocial
+                        </h1>
+
+                        @if(showRisk){
+                        <app-chip color="gray">
+                            {{dataSource.riskIndex}}
+                        </app-chip>
+                        }
+
+                    </div>
+
+
+                    <p class="text-light">
+                        Riscos psicossociais são fatores relacionados à organização do trabalho, às condições
+                        laborais e às interações sociais que podem afetar a saúde mental, emocional e física dos
+                        profissionais.
+                        Eles incluem situações como alta carga de trabalho, prazos excessivos, falta de autonomia,
+                        assédio,
+                        conflitos interpessoais e insegurança no emprego. Esses riscos podem gerar estresse crônico,
+                        ansiedade,
+                        depressão, esgotamento profissional (burnout) e até impactos físicos, como insônia e
+                        problemas cardiovasculares.
+                    </p>
+                </div>
+            </div>
+        </ng-template>
+
+        <ng-container *ngTemplateOutlet="psychosocialRiskTemplate"></ng-container>
+
+        <div class="card">
+            <div class="flex flex-col gap-5">
+
+                <h1 class="text-xl">
+                    Significado da Escala de Cores
+                </h1>
+
+                <div class="overflow-auto">
+                    <table mat-table [dataSource]="legendaDataSource" class="mat-elevation-z8">
+
+                        <ng-container matColumnDef="cor">
+                            <th mat-header-cell *matHeaderCellDef class="max-md:hidden print:table-cell"> Cor </th>
+                            <td mat-cell *matCellDef="let row" class="max-md:hidden print:table-cell"> {{row.cor}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="risk">
+                            <th mat-header-cell *matHeaderCellDef> Símbolo </th>
+                            <td mat-cell *matCellDef="let row">
+                                <app-dot [risk]="row.risk" [showLabel]="false"></app-dot>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="significado">
+                            <th mat-header-cell *matHeaderCellDef class="max-md:hidden print:table-cell">
+                                Significado
+                            </th>
+                            <td mat-cell *matCellDef="let row" class="max-md:hidden print:table-cell">
+                                {{row.risk}}
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="acaoRecomendada">
+                            <th mat-header-cell *matHeaderCellDef> Ação Recomendada </th>
+                            <td mat-cell *matCellDef="let row">
+                                <p class="max-md:text-wrap">
+                                    {{row.acaoRecomendada}}
+                                </p>
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="legendaColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: legendaColumns;"></tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <h1 class="text-xl">
+            Departamento:
+            <span class="text-light">{{dataSource.department ?? "Todos"}}</span>
+        </h1>
+
+        <div class="flex max-md:flex-col flex-row  gap-5">
+            <div class="card grow flex flex-row items-center gap-5">
+                <div class="w-14 h-14 bg-blue-200 rounded-full flex items-center justify-center">
+                    <mat-icon class="!text-blue-800">person</mat-icon>
+                </div>
+                <div>
+                    <h1 class="text-light">Colaboradores</h1>
+                    <p class="font-medium text-2xl">{{dataSource.participantCount}}</p>
+                </div>
+            </div>
+            <div class="card grow flex flex-row items-center gap-5">
+                <div class="w-14 h-14 bg-blue-200 rounded-full flex items-center justify-center">
+                    <mat-icon class="!text-blue-800">bar_chart</mat-icon>
+                </div>
+                <div>
+                    <h1 class="text-light">Índice de Riscos</h1>
+                    <div class="flex flex-row items-center gap-2">
+
+                        <p class="font-medium text-2xl">{{dataSource.riskIndex}}</p>
+
+                    </div>
+                </div>
+            </div>
+            <div class="card grow flex flex-row items-center gap-5">
+                <div class="w-14 h-14 bg-blue-200 rounded-full flex items-center justify-center">
+                    <mat-icon class="!text-blue-800">lightbulb_outline</mat-icon>
+                </div>
+                <div>
+                    <h1 class="text-light">Satisfação média</h1>
+                    <p class="font-medium text-2xl">
+                        <span>{{ dataSource.averageSatisfaction }}</span>
+                        <span class="text-light text-sm"> / 10</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <ng-container *ngTemplateOutlet="psychosocialRiskTemplate; context: {showRisk: true}"></ng-container>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-5">
+
+            <div class="card w-full flex flex-col gap-5">
+
+                <h1 class="text-xl">
+                    <mat-icon class="text-4xl !text-blue-500 align-text-bottom">
+                        pie_chart
+                    </mat-icon>
+                    Distribuição de Riscos
+                </h1>
+
+                <div class="aspect-[10/7] flex items-center justify-center">
+                    <div class="w-full  md:w-2/3 mx-auto">
+                        <canvas baseChart [data]="barChartData" [options]="barChartOptions" [type]="'pie'"> </canvas>
+                    </div>
+                </div>
+
+                <hr class="border-gray-300">
+
+                <div class="flex flex-col gap-2">
+
+                    <h1 class="text-xl">
+                        Resumo Geral
+                    </h1>
+
+                    <p class="text-light">{{interpretacaoRiscoGeral}}</p>
+                </div>
+
+            </div>
+
+            <div class="card w-full">
+
+                <div class="flex flex-col gap-5">
+
+                    <h1 class="text-xl">
+                        <mat-icon class="text-4xl !text-blue-500 align-text-bottom">
+                            bar_chart
+                        </mat-icon>
+                        Análise de Pilares
+                    </h1>
+
+                    @for (pilar of dataSource.riskMatrix; track $index) {
+                    <div class="flex flex-col gap-2">
+                        <div class="flex flex-row justify-between print:flex-col items-end print:items-start">
+                            <p class="text-sm">{{pilar.pilarName}}</p>
+
+                            <div class="flex flex-row gap-2">
+                                @if(pilar.riskDistribution.grave) {
+                                <app-chip color="red">
+                                    {{pilar.riskDistribution.grave}}%
+                                </app-chip>
+                                }
+                                @if(pilar.riskDistribution.moderado) {
+                                <app-chip color="yellow">
+                                    {{pilar.riskDistribution.moderado}}%
+                                </app-chip>
+                                }
+                                @if(pilar.riskDistribution.normal) {
+                                <app-chip color="green">
+                                    {{pilar.riskDistribution.normal}}%
+                                </app-chip>
+                                }
+                            </div>
+                        </div>
+                        <div class="flex flex-row h-2 rounded-sm overflow-hidden">
+                            <div class="bg-red-500 h-full" [style.width]="pilar.riskDistribution.grave + '%'"></div>
+                            <div class="bg-yellow-500 h-full" [style.width]="pilar.riskDistribution.moderado + '%'">
+                            </div>
+                            <div class="bg-green-500 h-full" [style.width]="pilar.riskDistribution.normal + '%'"></div>
+                        </div>
+                    </div>
+                    }
+                </div>
+
+
+            </div>
+
+        </div>
+
+        @if(insights.length > 0){
+        <div class="card flex flex-col gap-5">
+
+            <h1 class="text-xl">
+                <mat-icon class="text-4xl !text-blue-500 align-text-bottom">
+                    lightbulb_outline
+                </mat-icon>
+                Principais Insights
+            </h1>
+
+            <ul class="ml-2 list-disc list-inside flex flex-col gap-4">
+                @for (insight of insights; track $index) {
+                <li>{{insight}}</li>
+                }
+            </ul>
+
+        </div>
+        }
+
+        <div class="card">
+
+            <h1 class="text-xl">
+                Matriz de Risco Psicossocial
+            </h1>
+
+            <div class="overflow-auto">
+                <table mat-table [dataSource]="dataSource.riskMatrix" class="mat-elevation-z8" multiTemplateDataRows>
+
+                    <ng-container matColumnDef="position">
+                        <th mat-header-cell *matHeaderCellDef class="max-md:hidden print:table-cell"> Fator de risco
+                        </th>
+                        <td mat-cell *matCellDef="let row" class="max-md:hidden print:table-cell"> {{row.pilarName}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef class="!pl-0"> Probabilidade </th>
+                        <td mat-cell *matCellDef="let row" class="!pl-0">
+                            <app-dot [risk]="row.probability"></app-dot>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="weight">
+                        <th mat-header-cell *matHeaderCellDef class="max-md:!px-0"> Gravidade </th>
+                        <td mat-cell *matCellDef="let row" class="max-md:!px-0">
+                            <app-dot [risk]="row.gravity"></app-dot>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="symbol">
+                        <th mat-header-cell *matHeaderCellDef>Nível de risco </th>
+                        <td mat-cell *matCellDef="let row">
+                            <app-dot [risk]="row.riskLevel"></app-dot>
+                        </td>
+                    </ng-container>
+
+                    <!-- Secondary Column -->
+                    <ng-container matColumnDef="secondary">
+                        <td class="!pl-0 !border-0 !pt-4" mat-cell [attr.colspan]="displayedColumns.length"
+                            *matCellDef="let element">
+                            <p class="text-wrap font-medium">
+                                {{element.pilarName}}
+                            </p>
+                        </td>
+                    </ng-container>
+
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    @if(isMobile()){
+                    <tr mat-row *matRowDef="let row; columns: ['secondary'];"></tr>
+                    }
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h1 class="text-xl">
+                Detalhamento da Matriz de Risco
+            </h1>
+
+            <div class="overflow-auto">
+                <table mat-table [dataSource]="dataSource.riskMatrix" class="mat-elevation-z8">
+
+                    <ng-container matColumnDef="fator">
+                        <th mat-header-cell *matHeaderCellDef> Nível de risco </th>
+                        <td mat-cell *matCellDef="let row" class="!pl-0">
+                            <div class="flex flex-col gap-2 py-2">
+                                <p class="font-medium max-md:text-wrap">{{row.pilarName}}</p>
+                                <app-dot [risk]="row.riskLevel"></app-dot>
+
+                                <p class="w-full text-wrap py-2 md:hidden">
+                                    <span>
+                                        {{row.description}}
+                                    </span>
+                                    <br>
+                                    <br>
+                                    <span>
+
+                                    </span>
+                                    <span class="font-medium">Efeitos:</span>
+                                    <span>
+                                        {{row.sideEffect}}
+                                    </span>
+                                </p>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="detalhes">
+                        <th mat-header-cell *matHeaderCellDef class="max-md:hidden"> Detalhes </th>
+                        <td mat-cell *matCellDef="let row" class="max-md:hidden !pr-0">
+                            <p class="w-full text-wrap py-2">
+                                <span>
+                                    {{row.description}}
+                                </span>
+                                <br>
+                                <br>
+                                <span>
+
+                                </span>
+                                <span class="font-medium">Efeitos:</span>
+                                <span>
+                                    {{row.sideEffect}}
+                                </span>
+                            </p>
+                        </td>
+                    </ng-container>
+
+                    <!-- <tr mat-header-row *matHeaderRowDef="['fator', 'detalhes']"></tr> -->
+                    <tr mat-row *matRowDef="let row; columns: ['fator', 'detalhes'];"></tr>
+                </table>
+            </div>
+
+        </div>
+
+        @if(fatoresDeRisco.length > 0){
+        <h1 class="font-medium text-xl">
+            Fatores Prioritários
+        </h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 print:grid-cols-2 gap-5">
+            @for (item of fatoresDeRisco; track $index) {
+            <div class="card flex flex-col gap-2">
+                <div class="flex flex-row gap-2 justify-between">
+                    <h1 class="font-medium">
+                        {{item.pilarName}}
+                    </h1>
+
+                    <app-chip [color]="item.riskLevel == RISK.Alto? 'red' : 'black'">
+                        {{item.riskLevel}}
+                    </app-chip>
+                </div>
+
+                <p class="text-light">
+                    {{item.sideEffect}}
+                </p>
+
+            </div>
+            }
+        </div>
+
+        <div class="card flex flex-col gap-5">
+
+            <h1 class="text-xl">
+                Ações Iniciais Recomendadas
+            </h1>
+
+            @if (dataSource.participantCount == 1){
+            <p class="text-light">
+                Com base em suas respostas no Inventário Harmony, identificamos alguns sinais de sobrecarga emocional e
+                desequilíbrio em áreas importantes para o seu bem-estar. Abaixo estão algumas sugestões práticas e
+                imediatas para apoiar seu cuidado emocional, autoconsciência e performance sustentável.<br>
+                <br>
+                Atenção: Compartilhe com seu psicólogo ou mentor para aprofundamento da sua situação.
+            </p>
+            }
+
+            <div class="overflow-auto">
+                <table mat-table [dataSource]="fatoresDeRisco" class="mat-elevation-z8">
+
+                    <ng-container matColumnDef="fator">
+                        <th mat-header-cell *matHeaderCellDef class="!pl-0">
+                            Pilares
+                        </th>
+                        <td mat-cell *matCellDef="let row" class="!pl-0">
+                            <div class="flex flex-col gap-2 py-2">
+                                <p class="font-medium">{{row.pilarName}}</p>
+                                <app-chip [color]="row.riskLevel == RISK.Alto? 'red' : 'black'">
+                                    {{row.riskLevel}}
+                                </app-chip>
+                                <pre class="md:hidden w-full text-wrap py-2"
+                                    style="font-family: Roboto;">{{row.recommendedActions}}</pre>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="detalhes">
+                        <th mat-header-cell *matHeaderCellDef class="!pr-0 max-md:hidden">
+                            Ações Recomendadas
+                        </th>
+                        <td mat-cell *matCellDef="let row" class="!pr-0 max-md:hidden">
+                            <pre class="w-full text-wrap py-2"
+                                style="font-family: Roboto;">{{row.recommendedActions}}</pre>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="['fator', 'detalhes']"></tr>
+                    <tr mat-row *matRowDef="let row; columns: ['fator', 'detalhes'];"></tr>
+                </table>
+            </div>
+
+            @if (dataSource.participantCount == 1){
+            <p class="text-light">
+                📍 Lembre-se:<br>
+                <br>
+                Você não precisa enfrentar nada sozinho(a). Reconhecer que algo não está bem é um ato de coragem, e
+                buscar ajuda é um sinal de inteligência emocional. Cuidar da sua saúde mental é parte da sua
+                produtividade e do seu sucesso a longo prazo.
+            </p>
+            }
+
+        </div>
+
+
+        }
+
+        @if (dataSource.riskByDepartment) {
+        <div class="flex flex-col gap-5">
+
+            <h1 class="text-xl">
+                <mat-icon class="text-4xl !text-blue-500 align-text-bottom">
+                    local_fire_department
+                </mat-icon>
+                Mapa de Calor
+            </h1>
+
+            <div class="flex flex-row justify-between">
+
+                <div class="flex flex-row gap-5">
+                    <p>Legenda:</p>
+                    <app-dot [risk]="RISK.Alto"></app-dot>
+                    <app-dot [risk]="RISK.Medio"></app-dot>
+                    <app-dot [risk]="RISK.Baixo"></app-dot>
+                </div>
+
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-5 print:grid-cols-4">
+                @for (item of dataSource.riskByDepartment; track $index) {
+                @for (pilar of item.riskMatrix; track pilar) {
+                @if (!departmentFilterControl() || departmentFilterControl() == item.department) {
+
+                @let risk = getHighestRiskLabel(pilar.riskDistribution);
+
+                <div class="p-5 rounded-md text-white flex flex-col gap-1" [class]="getRiskBgClass(risk)">
+
+                    @if(!departmentFilterControl() && dataSource.participantCount != 1) {
+                    <p class="font-medium">
+                        {{item.department}} -
+                        {{getHighestRiskNumber(pilar.riskDistribution)}}%
+                    </p>
+                    }
+                    @else {
+                    <p class="font-medium">
+                        Risco {{getHighestRiskLabel(pilar.riskDistribution)}}:
+                        {{getHighestRiskNumber(pilar.riskDistribution)}}%
+                    </p>
+                    }
+
+                    <p class="text-xs">{{pilar.pilarName}}</p>
+                </div>
+                }
+                }
+                }
+            </div>
+
+        </div>
+        }
+
+        <div class="my-25">
+            <p class="font-cursive text-4xl border-b mb-2">Fernanda Daniel</p>
+            <p>CRP: 06/100698</p>
+        </div>
+
+        <div class="text-light flex flex-col gap-5">
+
+            <p class="text-sm">
+                O Inventário Psicossocial
+                <span class='font-medium'>Harmony</span> é baseado em modelos reconhecidos internacionalmente como
+                <span class='font-medium'>COPSOQ</span> (Copenhagen Psychosocial Questionnaire), Modelo Demanda-Controle
+                <span class='font-medium'>(Karasek)</span>, Modelo Esforço-Recompensa
+                <span class='font-medium'>(Siegrist) com base nas diretrizes do MTE na NR-1, NR-17, ISO 45003, OIT, OMS,
+                    ISO</span>
+                e é uma ferramenta aplicada à realidade organizacional brasileira.
+            </p>
+
+            <div class="flex flex-row justify-between">
+                <p>
+                    {{mesesDoAno[dataSource.currentMonth]}} de {{dataSource.currentYear}}
+                </p>
+
+                <div class="flex flex-row gap-1">
+                    <p>Desenvolvido por </p>
+                    <img src="/evonce.png" class="brightness-0 invert-0 h-6 opacity-50" alt="Logo">
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+    }
+    @else {
+    <div class="flex flex-col items-center justify-center h-full">
+        <mat-spinner [diameter]="50"></mat-spinner>
+    </div>
+
+    }
+
+</div>

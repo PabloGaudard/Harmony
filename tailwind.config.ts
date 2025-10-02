@@ -1,0 +1,1 @@
+// This is here to active vscode's tailwind intellisense

@@ -1,0 +1,34 @@
+<h1 matDialogTitle>Arquivos</h1>
+
+<mat-dialog-content>
+
+    @let displayedColumns = ['file', 'download'];
+
+    <table mat-table [dataSource]="files" class="mat-elevation-z8">
+        <ng-container matColumnDef="file">
+            <td mat-cell *matCellDef="let fileName"> {{fileName}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="download">
+            <td mat-cell *matCellDef="let fileName">
+                <button mat-button (click)="downloadFile(fileName)">
+                    Download
+                    <mat-icon>download</mat-icon>
+                </button>
+            </td>
+        </ng-container>
+
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell text-light py-5" [attr.colspan]="displayedColumns.length">
+                Ainda não há nenhum arquivo anexado.
+            </td>
+        </tr>
+    </table>
+
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <button mat-button cdkFocusInitial matDialogClose>Ok</button>
+</mat-dialog-actions>

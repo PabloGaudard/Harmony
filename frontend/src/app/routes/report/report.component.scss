@@ -1,0 +1,5 @@
+/* Prevent page breaks inside elements */
+.avoid-page-break {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}

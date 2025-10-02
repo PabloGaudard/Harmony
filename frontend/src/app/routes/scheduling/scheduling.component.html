@@ -1,0 +1,140 @@
+@let userRole = authService.currentUser?.role_id;
+
+<div class="h-full">
+
+    @if (!schedulings) {
+    <div class="flex flex-col items-center justify-center h-full">
+        <mat-spinner [diameter]="50"></mat-spinner>
+    </div>
+    }
+    @else{
+    <div class="frame flex flex-col gap-10">
+
+        <div class="flex flex-col gap-2">
+            <h1 class="font-medium text-3xl">
+                @if(individualTestsEnabled) {
+                Testes Individuais
+                }
+                @else{
+                Diagnósticos
+                }
+            </h1>
+
+            <p class="text-light">
+                Histórico de avaliações do sistema
+            </p>
+
+            @if(userRole == ROLES.COMPANY_ADMIN || (userRole == ROLES.SYSTEM_ADMIN && individualTestsEnabled)) {
+            <div>
+
+                <button mat-raised-button (click)="openSchedulingDialog()">
+                    <mat-icon>add</mat-icon>
+                    Agendar Avaliação
+                </button>
+            </div>
+            }
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table mat-table [dataSource]="schedulings">
+
+                <ng-container matColumnDef="name">
+
+                    @if(userRole == ROLES.SYSTEM_ADMIN) {
+                    <th mat-header-cell *matHeaderCellDef>
+                        @if(individualTestsEnabled) {
+                        Mentorado
+                        }
+                        @else {
+                        Empresa
+                        }
+                    </th>
+                    <td mat-cell *matCellDef="let scheduling">
+                        @if(individualTestsEnabled) {
+                        {{scheduling.name}}
+                        }
+                        @else {
+                        {{scheduling.company_name}}
+                        }
+                    </td>
+                    }
+                    @else{
+                    <th mat-header-cell *matHeaderCellDef></th>
+                    <td mat-cell *matCellDef="let scheduling">
+                        {{scheduling.name ?? 'Nova avaliação'}}
+                    </td>
+                    }
+
+                </ng-container>
+
+                <ng-container matColumnDef="available_from">
+                    <th mat-header-cell *matHeaderCellDef> Data de Início </th>
+                    <td mat-cell *matCellDef="let scheduling"> {{formatDate(scheduling.available_from)}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="available_until">
+                    <th mat-header-cell *matHeaderCellDef> Data de Término </th>
+                    <td mat-cell *matCellDef="let scheduling"> {{formatDate(scheduling.available_until)}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef> Status </th>
+                    <td mat-cell *matCellDef="let scheduling">
+                        @if(scheduling.status == SCHEDULING_STATUS.FINALIZADO) {
+                        <app-chip [color]="'green'">Concluído</app-chip>
+                        }
+                        @else{
+                        <app-chip [color]="'orange'">Em Andamento</app-chip>
+                        }
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="files">
+                    <th mat-header-cell *matHeaderCellDef> Arquivos </th>
+                    <td mat-cell *matCellDef="let scheduling">
+                        <button mat-icon-button (click)="$event.stopPropagation(); openFolderViewDialog(scheduling)">
+                            <mat-icon class="mat-18">folder_open</mat-icon>
+                        </button>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef></th>
+                    <td mat-cell *matCellDef="let scheduling">
+                        <button mat-icon-button class="float-right" (click)="$event.stopPropagation()"
+                            [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #menu="matMenu">
+                            @if(userRole == ROLES.COMPANY_ADMIN) {
+                            <button mat-menu-item (click)="openSchedulingDialog(scheduling)">
+                                <mat-icon>edit</mat-icon>
+                                <span>Editar</span>
+                            </button>
+                            }
+                            <button mat-menu-item (click)="openUploadDialog(scheduling)">
+                                <mat-icon>attach_file</mat-icon>
+                                <span>Anexar</span>
+                            </button>
+                        </mat-menu>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let scheduling; columns: displayedColumns;" [class]="{'cursor-pointer': !individualTestsEnabled || scheduling.status === SCHEDULING_STATUS.FINALIZADO}"
+                    (click)="onSchedulingClick(scheduling)">
+                </tr>
+
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell text-light py-5" [attr.colspan]="displayedColumns.length">
+                        Ainda não há nenhum diagnóstico agendado.
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+
+    </div>
+    }
+</div>

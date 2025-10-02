@@ -1,0 +1,213 @@
+<div class="bg-slate-100 h-full">
+
+    <section class="bg-primary text-white">
+        <div class="flex flex-row max-lg:flex-col-reverse max-lg:gap-5">
+
+            <div class="w-full flex justify-start items-end">
+                <div>
+                    <img src="/wallpaper.png" class="w-10/12">
+                </div>
+            </div>
+
+            <div class="w-full py-24 max-lg:p-5 flex flex-col gap-10 ">
+                <div class="max-lg:hidden">
+                    <img src="/logo.png" class="brightness-0 invert h-16" alt="Logo">
+                </div>
+
+                <div class="bg-orange-500 h-2 w-16"></div>
+
+                <p class="text-3xl font-light">
+                    Diagnóstico completo dos riscos psicossociais, engajamento e qualidade
+                    das relações no ambiente de trabalho.
+                </p>
+
+                <p class="text-2xl font-light mt-10">
+                    Saúde Mental para Times Saudáveis
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="flex flex-col gap-10 text-center px-10 py-15">
+
+
+        <div>
+            <img src="/logo.png" class="h-10 m-auto" alt="Logo">
+        </div>
+
+        <h1 class="text-5xl font-medium">
+            Saúde Mental para Times Saudáveis
+        </h1>
+
+        <p class="text-xl text-gray-500 md:w-1/2 mx-auto">
+            Diagnóstico completo dos riscos psicossociais, engajamento e qualidade
+            das relações no ambiente de trabalho.
+        </p>
+
+        <div>
+            <button mat-flat-button routerLink="/login">
+                <mat-icon class="mat-18">login</mat-icon>
+                Acessar Diagnóstico
+            </button>
+        </div>
+    </section>
+
+    <section class="flex flex-col gap-10 text-center px-10 py-15 bg-white">
+
+        <div>
+            <mat-chip>Os 5 Pilares</mat-chip>
+        </div>
+
+        <h1 class="text-3xl font-medium">
+            Fundamentos Harmony Assessment
+        </h1>
+
+        <p class="text-xl text-gray-500 md:w-1/2 mx-auto">
+            Analisamos os riscos psicossociais em 12 fatores da NR1.
+            Para melhor tratativa das ações e iniciativas, agrupamos e ordenamos em 6 macro pilares.
+        </p>
+
+        <div class="frame flex flex-col md:flex-row gap-5 text-left">
+
+            @let pilares = [
+            { icon: 'visibility', title: 'Clareza', description: 'Clareza, organização e previsibilidade no
+            trabalho.' },
+            { icon: 'lightbulb', title: 'Autonomia', description: 'Autonomia, engajamento e reconhecimento.'
+            },
+            { icon: 'psychology', title: 'Resiliência Mental', description: 'Saúde mental, segurança psicológica e
+            equilíbrio entre vida pessoal e profissional.' },
+            { icon: 'people', title: 'Ética e Confiança', description: 'Confiança, respeito e relacionamentos.' },
+            { icon: 'track_changes', title: 'Segurança na Carreira', description: 'Crescimento e longevidade na
+            carreira.'
+            }
+            ];
+
+            @for(pilar of pilares; track pilar) {
+            <div class="flex flex-col gap-4 border border-gray-300 p-5 rounded-md basis-full">
+                <h2 class="font-medium">
+                    <mat-icon class="align-middle mr-2">{{ pilar.icon }}</mat-icon>
+                    {{ pilar.title }}
+                </h2>
+                <p class="text-gray-500">{{ pilar.description }}</p>
+            </div>
+            }
+
+        </div>
+    </section>
+
+    <section class="flex flex-col gap-10 text-center px-10 py-15 ">
+
+        <div>
+            <mat-chip>
+                Fatores NR1
+            </mat-chip>
+        </div>
+
+        <h1 class="text-3xl font-medium">
+            Os 12 fatores da NR1 mapeados no Harmony
+        </h1>
+
+        <!-- <p class="text-xl text-gray-500 md:w-1/2 mx-auto">
+            Analisamos os riscos psicossociais em 9 fatores da NR1
+            e Ordenamos em 5 pilares para melhor tratativa das ações.
+        </p> -->
+
+        <div class="frame grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
+
+            @let fatores = [
+                { icon: 'gavel', title: 'Assédio moral, sexual e violência', pilar: 'Ética e Confiança', description: 'Agressões verbais, humilhações, exclusão ou abordagens inapropriadas que ferem a dignidade do colaborador.' },
+                { icon: 'speed', title: 'Sobrecarga e pressões de trabalho', pilar: 'Equilíbrio e Resiliência', description: 'Demandas excessivas, metas irreais e longas jornadas que afetam a saúde física e emocional.' },
+                { icon: 'hourglass_empty', title: 'Subcarga de trabalho / trabalho insignificante', pilar: 'Crescimento Sustentável', description: 'Falta de desafios, ociosidade e subutilização de habilidades que reduzem o engajamento.' },
+                { icon: 'star_half', title: 'Falta de reconhecimento, recompensas e justiça', pilar: 'Autonomia e Engajamento', description: 'Ausência de valorização justa, feedbacks escassos e percepção de injustiça nas decisões.' },
+                { icon: 'visibility_off', title: 'Falta de clareza de papel, expectativas e objetivos', pilar: 'Ética e Confiança', description: 'Falta de direção, instruções ambíguas e critérios confusos que geram insegurança e estresse.' },
+                { icon: 'block', title: 'Falta de autonomia, controle e participação', pilar: 'Autonomia e Engajamento', description: 'Falta de liberdade para organizar o próprio trabalho e ausência de voz ativa nas decisões.' },
+                { icon: 'support', title: 'Falta de suporte social', pilar: 'Pertencimento Relacional', description: 'Pouco apoio prático ou emocional por parte da liderança ou colegas, aumentando a sobrecarga emocional.' },
+                { icon: 'warning', title: 'Ambiente hostil', pilar: 'Ética e Confiança', description: 'Clima tóxico, agressividade e desrespeito que impactam diretamente a segurança psicológica.' },
+                { icon: 'sync_problem', title: 'Mudanças e insegurança organizacional', pilar: 'Ética e Confiança', description: 'Mudanças sem comunicação clara, decisões unilaterais e sensação de instabilidade constante.' },
+                { icon: 'security', title: 'Insegurança na empregabilidade', pilar: 'Crescimento Sustentável', description: 'Medo de demissão, incerteza sobre o futuro e falta de perspectiva profissional.' },
+                { icon: 'person_off', title: 'Isolamento social', pilar: 'Pertencimento Relacional', description: 'Falta de interação, vínculos fragilizados e sensação de não pertencer ao grupo.' },
+                { icon: 'balance', title: 'Desalinhamento vida profissional × pessoal', pilar: 'Equilíbrio e Resiliência', description: 'Invasão do trabalho na vida pessoal, horários desregulados e esgotamento emocional.' }
+            ];
+
+            @for(fator of fatores; track fator) {
+            <div class="flex flex-col gap-4 border border-gray-300 p-5 rounded-md basis-full">
+                <h2 class="font-medium">
+                    <mat-icon class="align-middle mr-2">{{ fator.icon }}</mat-icon>
+                    {{ fator.title }}
+                </h2>
+                <p class="text-gray-500">{{ fator.description }}</p>
+            </div>
+            }
+
+        </div>
+    </section>
+
+
+    <section class="flex flex-col gap-10 text-center px-10 py-15 bg-white">
+
+        <div>
+            <mat-chip>Recursos</mat-chip>
+        </div>
+
+        <h1 class="text-3xl font-medium">
+            Benefícios do Diagnóstico
+        </h1>
+
+        <p class="text-xl text-gray-500 md:w-1/2 mx-auto">
+            Descubra como nossa ferramenta pode ajudar a identificar riscos psicossociais e promover um ambiente de
+            trabalho mais saudável e produtivo.
+        </p>
+
+        <div class="frame grid grid-flow-row md:grid-cols-3 gap-5 text-left">
+
+            @let resources = [
+            { icon: 'person', title: 'Diagnóstico Individual', description: 'Avaliação personalizada dos fatores de
+            risco psicossocial e bem-estar emocional no ambiente de trabalho.' },
+            { icon: 'groups', title: 'Análise de Time', description: 'Visão agregada do estado emocional da equipe,
+            identificando padrões e tendências que afetam a performance coletiva.' },
+            { icon: 'task', title: 'Plano de Ação', description: 'Recomendações personalizadas para melhorar o bem-estar
+            da equipe, com estratégias práticas e mensuráveis.' },
+            { icon: 'bar_chart', title: 'Visualizações Intuitivas', description: 'Dados apresentados em gráficos e
+            dashboards interativos que facilitam a compreensão e tomada de decisão.' },
+            { icon: 'science', title: 'Insights Baseados em Ciência', description: 'Análises fundamentadas em
+            neurociência e psicologia organizacional para identificar fatores críticos de risco.' },
+            { icon: 'segment', title: 'Segmentação Demográfica', description: 'Identifique padrões específicos por
+            funções, tempo de casa, modalidade de trabalho e outros fatores relevantes.' }
+            ];
+
+            @for(resource of resources; track resource) {
+            <div class="flex flex-col gap-4 border border-gray-300 p-5 rounded-md basis-full">
+                <h2 class="font-medium">
+                    <mat-icon class="align-middle mr-2">{{ resource.icon }}</mat-icon>
+                    {{ resource.title }}
+                </h2>
+                <p class="text-gray-500">{{ resource.description }}</p>
+            </div>
+            }
+
+        </div>
+    </section>
+
+    <section class="flex flex-col gap-10 text-center px-10 py-15 bg-primary text-white">
+
+        <h1 class="text-3xl font-medium">
+            Pronto para transformar seu ambiente de trabalho?
+        </h1>
+
+        <p class="text-xl opacity-80">
+            Inicie seu diagnóstico hoje e descubra como promover times mais
+            <br class="max-md:hidden">
+            saudáveis e produtivos
+        </p>
+
+        <div>
+            <button mat-raised-button routerLink="/login">
+                <mat-icon class="mat-18">login</mat-icon>
+                Acessar Diagnóstico
+            </button>
+        </div>
+    </section>
+
+
+
+</div>

@@ -1,0 +1,119 @@
+@let userRole = this.authService.currentUser?.role_id;
+@let isManager = this.authService.currentUser?.is_manager;
+@let isCompanyAdmin = userRole === this.authService.ROLES.COMPANY_ADMIN;
+@let isSystemAdmin = userRole === this.authService.ROLES.SYSTEM_ADMIN;
+
+<ng-template #menuButtons let-isInMatMenu="isInMatMenu">
+
+    @if(!isInMatMenu){
+    @if(isCompanyAdmin){
+    <button mat-button class="!text-white max-md:!hidden" routerLink="/company">
+        <mat-icon class="mat-18">people</mat-icon>
+        <span class="font-semibold">Colaboradores</span>
+    </button>
+    }
+
+    @if(isCompanyAdmin || isManager || isSystemAdmin) {
+    <button mat-button class="!text-white max-md:!hidden" routerLink="/scheduling">
+        <mat-icon class="mat-18">history</mat-icon>
+        <span class="font-semibold">Diagnósticos</span>
+    </button>
+    }
+
+    @if(isSystemAdmin) {
+    <button mat-button class="!text-white max-md:!hidden" routerLink="/scheduling"
+        [queryParams]="{ individualTests: true }">
+        <div class="flex flex-row gap-2 items-center">
+            <span class="material-symbols-outlined">conditions</span>
+            <span class="font-semibold">Testes Individuais</span>
+        </div>
+    </button>
+
+    <button mat-button class="!text-white max-md:!hidden" routerLink="/admin">
+        <div class="flex flex-row gap-2 items-center">
+            <mat-icon class="mat-18">business</mat-icon>
+            <span class="font-semibold">Empresas</span>
+        </div>
+    </button>
+
+    }
+
+    }
+    @else {
+    @if(isCompanyAdmin){
+    <button mat-menu-item class="md:!hidden" routerLink="/company">
+        <mat-icon class="mat-18">people</mat-icon>
+        <span class="font-semibold">Colaboradores</span>
+    </button>
+    }
+
+    @if (isCompanyAdmin || isManager || isSystemAdmin) {
+    <button mat-menu-item class="md:!hidden" routerLink="/scheduling">
+        <mat-icon class="mat-18">history</mat-icon>
+        <span class="font-semibold">Diagnósticos</span>
+    </button>
+    }
+
+    @if(isSystemAdmin) {
+    <button mat-menu-item class="md:!hidden" routerLink="/scheduling" [queryParams]="{ individualTests: true }">
+        <div class="flex flex-row gap-2 items-center">
+            <span class="material-symbols-outlined">conditions</span>
+            <span class="font-semibold">Testes Individuais</span>
+        </div>
+    </button>
+
+    <button mat-menu-item class="md:!hidden" routerLink="/admin">
+        <div class="flex flex-row items-center">
+            <mat-icon class="mat-18">business</mat-icon>
+            <span class="font-semibold">Empresas</span>
+        </div>
+    </button>
+    }
+    }
+
+</ng-template>
+
+<div class="bg-primary shadow-md z-10 relative print:hidden">
+
+    <div class="frame flex flex-row justify-between">
+        <button routerLink="/" class="cursor-pointer">
+            <img src="/logo.png" class="brightness-0 invert h-10 object-contain" alt="Logo">
+        </button>
+
+        <div class="flex flex-row gap-5 !text-white items-center">
+            @if(this.authService.isLoggedIn){
+
+            <ng-container *ngTemplateOutlet="menuButtons; context: {isInMatMenu: false}"></ng-container>
+
+            <button mat-button class="float-right" (click)="$event.stopPropagation()" [matMenuTriggerFor]="menu">
+                <div class="flex flex-row gap-2 items-center">
+                    <p class="text-white whitespace-nowrap font-semibold text-sm capitalize">
+                        {{this.authService.currentUser?.name}}
+                    </p>
+                    <mat-icon class="!text-white">account_circle</mat-icon>
+                </div>
+            </button>
+
+            <mat-menu #menu="matMenu">
+
+                <ng-container *ngTemplateOutlet="menuButtons; context: {isInMatMenu: true}"></ng-container>
+
+                <button mat-menu-item (click)="this.authService.logout()">
+                    <mat-icon class="mat-18">logout</mat-icon>
+                    <span class="font-semibold">Sair</span>
+                </button>
+
+            </mat-menu>
+
+            }
+            @else if(currentPath !== '/login'){
+            <button mat-button class="!text-white" routerLink="/login">
+                <mat-icon class="mat-18">login</mat-icon>
+                <span class="font-semibold">Entrar</span>
+            </button>
+            }
+        </div>
+
+    </div>
+
+</div>

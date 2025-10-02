@@ -1,0 +1,33 @@
+$colors: (
+  "yellow": (255, 180, 0),
+  "green": (86, 202, 0),
+  "orange": (255, 153, 0),
+  "blue": (22, 177, 255),
+  "red": (255, 76, 81),
+  "purple": (145, 85, 253),
+  "primary": (2, 122, 149),
+  "gray": (110, 110, 110),
+  "black": (0, 0, 0)
+);
+
+.chip {
+  display: inline-block;
+  border-radius: 30px;
+  padding: 2px 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+
+  @each $name, $rgb in $colors {
+    &--#{$name} {
+      // Define the main color in rgb format
+      --main-color: rgb(#{$rgb});
+      
+      // Use rgba with direct RGB values for background color
+      --background-color: rgba(#{$rgb}, 0.1); // Adjust opacity as needed
+
+      color: var(--main-color);
+      background-color: var(--background-color);
+    }
+  }
+}

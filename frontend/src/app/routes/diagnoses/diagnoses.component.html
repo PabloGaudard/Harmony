@@ -1,0 +1,40 @@
+<div class="bg-slate-100 h-full">
+
+    @if (tests.length == 0) {
+    <div class="flex flex-col items-center justify-center h-full">
+        <mat-spinner [diameter]="50"></mat-spinner>
+    </div>
+    }
+    @else{
+    <div class="frame flex flex-col gap-5 ">
+
+        <h1 class="font-medium text-3xl">Diagnósticos </h1>
+
+        @for (test of tests; track $index) {
+        <button class=" shadow-lg bg-white rounded-lg p-5 text-left cursor-pointer" (click)="onDiagnoseClick(test)">
+
+            <div class="flex flex-col gap-2">
+
+                <h2 class="font-medium">{{test.name}}</h2>
+
+                @if (test.completed_at) {
+                <p class="text-light">
+                    Concluído em {{formatDate(test.completed_at)}}
+                </p>
+                <app-chip color="green">Concluído</app-chip>
+                }
+                @else {
+                <p class="text-light">
+                    Realizar entre {{formatDate(test.available_from)}}
+                    a {{formatDate(test.available_until)}}
+                </p>
+                <app-chip color="red">Pendente</app-chip>
+                }
+            </div>
+
+        </button>
+        }
+
+    </div>
+    }
+</div>

@@ -1,0 +1,148 @@
+<div class="h-full">
+
+    @if (users.data.length == 0) {
+    <div class="flex flex-col items-center justify-center h-full">
+        <mat-spinner [diameter]="50"></mat-spinner>
+    </div>
+    }
+
+    <div [class.hidden]="users.data.length === 0" class="frame flex flex-col gap-10">
+
+        <div class="flex flex-col gap-2">
+            <h1 class="font-medium text-3xl">
+                Colaboradores
+            </h1>
+
+            <p class="text-light max-md:mb-2">
+                Membros da equipe cadastrados na plataforma
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-2">
+
+                <button mat-raised-button (click)="openColaboradorDialog()">
+                    <mat-icon>person_add</mat-icon>
+                    Novo Colaborador
+                </button>
+
+
+                <button mat-raised-button (click)="openUploadDialog()">
+                    <mat-icon class="!text-green-700">file_upload</mat-icon>
+                    <span class="text-green-700">Upload Massivo</span>
+                </button>
+            </div>
+        </div>
+
+
+        <div>
+
+        <div class="overflow-x-auto">
+
+            <table mat-table [dataSource]="users">
+
+                <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef> Nome </th>
+                    <td mat-cell *matCellDef="let user"> {{user.name}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="email">
+                    <th mat-header-cell *matHeaderCellDef> Email </th>
+                    <td mat-cell *matCellDef="let user"> {{user.email}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="company_role">
+                    <th mat-header-cell *matHeaderCellDef> cargo </th>
+                    <td mat-cell *matCellDef="let user"> {{user.company_role ?? '--'}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="department">
+                    <th mat-header-cell *matHeaderCellDef> Departamento </th>
+                    <td mat-cell *matCellDef="let user"> {{user.department}} </td>
+                </ng-container>
+
+                <!-- <ng-container matColumnDef="assessmentsCount">
+                    <th mat-header-cell *matHeaderCellDef> Avaliações Concluídas </th>
+                    <td mat-cell *matCellDef="let user"> {{user.assessmentsCount ?? 0}} </td>
+                </ng-container> -->
+
+                <ng-container matColumnDef="created_at">
+                    <th mat-header-cell *matHeaderCellDef> Data de Cadastro </th>
+                    <td mat-cell *matCellDef="let user"> {{formatDate(user.created_at)}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="active">
+                    <th mat-header-cell *matHeaderCellDef> Acesso </th>
+                    <td mat-cell *matCellDef="let user">
+                        @if (user.active) {
+                        <app-chip color="green">Ativo</app-chip>
+                        }
+                        @else {
+                        <app-chip color="red">Inativo</app-chip>
+                        }
+                    </td>
+                </ng-container>
+
+                @for (column of additionalColumns; track $index; let i = $index) {
+                    <ng-container [matColumnDef]="column">
+                      <th mat-header-cell *matHeaderCellDef> {{additionalColumnsLabels[i]}} </th>
+                      <td mat-cell *matCellDef="let element">
+                        @if(element[column] == null) {
+                            <span>--</span>
+                        }
+                        @else if (element[column] === true) {
+                            <app-chip color="green">Sim</app-chip>
+                        }
+                        @else if (element[column] === false) {
+                            <app-chip color="red">Não</app-chip>
+                        }
+                        @else {
+                            <span>{{element[column]}}</span>
+                        }
+                    </td>
+                    </ng-container>
+                }
+                
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef></th>
+                    <td mat-cell *matCellDef="let user">
+                        <button mat-icon-button class="float-right" (click)="$event.stopPropagation()"
+                            [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #menu="matMenu">
+                            <button mat-menu-item (click)="openColaboradorDialog(user)">
+                                <mat-icon>edit</mat-icon>
+                                <span>Editar</span>
+                            </button>
+
+                            @if (user.active) {
+                            <button mat-menu-item (click)="deactivateUser(user)"
+                                [disabled]="user.role_id == ROLES.COMPANY_ADMIN">
+                                <mat-icon>block</mat-icon>
+                                <span>Desativar</span>
+                            </button>
+                            }
+                            @else {
+                            <button mat-menu-item (click)="activateUser(user)">
+                                <mat-icon>check</mat-icon>
+                                <span>Ativar</span>
+                            </button>
+                            }
+
+                        </mat-menu>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let company; columns: displayedColumns;"></tr>
+            </table>
+
+        </div>
+
+        <mat-paginator [hidePageSize]="true" showFirstLastButtons pageSize="10">
+        </mat-paginator>
+    </div>
+
+    </div>
+
+</div>

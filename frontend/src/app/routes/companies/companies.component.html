@@ -1,0 +1,114 @@
+<div class="h-full">
+
+    @if (companies.length == 0) {
+    <div class="flex flex-col items-center justify-center h-full">
+        <mat-spinner [diameter]="50"></mat-spinner>
+    </div>
+    }
+    @else{
+    <div class="frame flex flex-col gap-10">
+
+        <div class="flex flex-col gap-2">
+
+            <h1 class="font-medium text-3xl">
+                Empresas
+            </h1>
+
+            <p class="text-light">
+                Empresas cadastradas no Harmony
+            </p>
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table mat-table [dataSource]="companies">
+
+                <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef> Nome Fantasia </th>
+                    <td mat-cell *matCellDef="let company"> {{company.name}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="cnpj">
+                    <th mat-header-cell *matHeaderCellDef> CNPJ </th>
+                    <td mat-cell *matCellDef="let company">
+                        <input type="text" [(ngModel)]="company.cnpj" mask="00.000.000/0000-00" class="outline-none"
+                            readonly>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="phone">
+                    <th mat-header-cell *matHeaderCellDef> Telefone </th>
+                    <td mat-cell *matCellDef="let company">
+                        <input type="text" [(ngModel)]="company.phone" mask="(00) 00000-0000" class="outline-none"
+                            readonly>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="employeesCount">
+                    <th mat-header-cell *matHeaderCellDef> Colaboradores </th>
+                    <td mat-cell *matCellDef="let company"> {{company.employeesCount}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="email">
+                    <th mat-header-cell *matHeaderCellDef> Email </th>
+                    <td mat-cell *matCellDef="let company"> {{company.owner?.email ?? '--'}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="owner">
+                    <th mat-header-cell *matHeaderCellDef> Responsável </th>
+                    <td mat-cell *matCellDef="let company"> {{company.owner?.name ?? '--'}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="created_at">
+                    <th mat-header-cell *matHeaderCellDef> Data de Cadastro </th>
+                    <td mat-cell *matCellDef="let company"> {{formatDate(company.created_at)}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="active">
+                    <th mat-header-cell *matHeaderCellDef> Status </th>
+                    <td mat-cell *matCellDef="let company">
+                        @if (company.active) {
+                        <app-chip color="green">Ativa</app-chip>
+                        }
+                        @else {
+                        <app-chip color="red">Inativa</app-chip>
+                        }
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef></th>
+                    <td mat-cell *matCellDef="let company">
+                        <button mat-icon-button class="float-right" (click)="$event.stopPropagation()"
+                            [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #menu="matMenu">
+                            @if (company.active) {
+                            <button mat-menu-item (click)="deactivateCompany(company)">
+                                <mat-icon>block</mat-icon>
+                                <span>Desativar</span>
+                            </button>
+                            }
+                            @else {
+                            <button mat-menu-item (click)="activateCompany(company)">
+                                <mat-icon>check</mat-icon>
+                                <span>Ativar</span>
+                            </button>
+                            }
+
+                        </mat-menu>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let company; columns: displayedColumns;">
+                    <!-- !cursor-pointer -->
+                    <!-- [routerLink]="['company', company.id]" -->
+                </tr>
+            </table>
+        </div>
+
+    </div>
+    }
+</div>
