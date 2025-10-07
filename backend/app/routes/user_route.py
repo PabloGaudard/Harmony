@@ -20,6 +20,8 @@ def list_all_users():
     search = request.args.get('search', None)
     individual_tests = request.args.get('individual_tests', None)
     
+    company_id = None
+    
     if individual_tests:
         # If individual_tests is true, set company_id to COMPANIES.INDIVIDUAL_TESTS
         company_id = COMPANIES.INDIVIDUAL_TESTS
